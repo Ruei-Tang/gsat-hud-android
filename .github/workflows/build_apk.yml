@@ -1,0 +1,35 @@
+name: Build GSAT高中學測 Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Flet & Build CLI
+        run: |
+          python -m pip install --upgrade pip
+          pip install "flet[all]>=0.80.0" flet-audio edge-tts certifi
+
+      - name: Build Android APK (split-per-abi)
+        run: |
+          flet build apk --split-per-abi --yes
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSAT-Android-APK
+          path: build/apk/*.apk
+          retention-days: 30
