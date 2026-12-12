@@ -1,0 +1,30 @@
+[project]
+name = "gsat-hud-android"
+version = "1.2.0"
+description = "高中學測全科目科幻戰術刷題與深度學習 Android App"
+requires-python = ">=3.10"
+dependencies = [
+    "flet>=0.80.0",
+    "flet-audio",
+    "edge-tts",
+    "certifi",
+]
+
+[tool.flet]
+org = "com.studyhud.gsat"
+product = "GSAT高中學測"
+company = "StudyHUD"
+copyright = "Copyright (C) 2026"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android]
+min_sdk_version = 24
+split_per_abi = true
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.READ_EXTERNAL_STORAGE" = true
+"android.permission.WRITE_EXTERNAL_STORAGE" = true
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
